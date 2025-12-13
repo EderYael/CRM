@@ -1,0 +1,236 @@
+
+:root {
+    --primary-color: #0083d0; /* Azul Pascon Travel */
+    --accent-color: #f9b343; /* Naranja/Ámbar Pascon Travel */
+    --text-color: #333;
+    --light-bg: #f4f4f4;
+    --card-bg: #ffffff;
+    --split-left-bg: #004c7a;
+}
+
+/* -------------------- Estilos Generales -------------------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+body {
+    background-color: var(--light-bg);
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; 
+
+    background-image: url('https://images.pexels.com/photos/33680334/pexels-photo-33680334.jpeg');
+    background-size: cover; /* Asegura que la imagen cubra sin distorsión */
+    background-position: center; /* Centra la imagen */
+    background-attachment: fixed; /* Opcional: mantiene la imagen fija al hacer scroll */
+}
+
+.auth-card {
+    background-color: var(--card-bg);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); 
+    width: 100%;
+    max-width: 450px; 
+    text-align: center;
+
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center;
+}
+
+.logo {
+    color: var(--primary-color);
+    font-size: 2.2em;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.form-selector {
+    display: flex;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    background-color: var(--light-bg);
+    padding: 4px;
+}
+
+.form-selector button {
+    flex-grow: 1;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+    border-radius: 6px;
+}
+
+.auth-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* La parte izquierda, oculta por defecto */
+.split-left {
+    display: none;
+}
+
+.form-selector button.active {
+    background-color: var(--primary-color);
+    color: var(--card-bg);
+    box-shadow: 0 2px 8px rgba(0, 131, 208, 0.3);
+}
+
+.auth-form h2 {
+    color: var(--accent-color);
+    margin-bottom: 20px;
+    font-size: 1.8em;
+    font-weight: 500;
+}
+
+.auth-form {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.auth-form.hidden {
+    display: none;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.auth-form.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: 0.9em;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 131, 208, 0.2);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background-color: var(--primary-color); 
+    color: var(--card-bg);
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.submit-btn:hover {
+    background-color: #e59f34; 
+}
+
+.submit-btn:active {
+    transform: scale(0.99);
+}
+
+.forgot-link {
+    display: block;
+    margin-top: 15px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 0.9em;
+    transition: color 0.3s;
+}
+
+.forgot-link:hover {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+/* -------------------- ESTILOS SPLIT 50/50 PARA RECUPERACIÓN -------------------- */
+.recover-mode {
+
+    display: flex;
+    justify-content: flex-start; 
+    align-items: stretch; 
+}
+
+#recover-form h2 {
+    color: var(--primary-color); 
+    font-size: 2em;
+    font-weight: 700;
+}
+
+
+/*lado izquierdo */
+.recover-mode .split-left {
+    display: flex;
+    width: 50%; 
+
+    background-image: url('https://images.pexels.com/photos/28098286/pexels-photo-28098286.jpeg');
+    background-size: cover;
+    background-position: center; 
+    background-repeat: no-repeat;
+
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+}
+
+.recover-mode .logo {
+    display: none;
+}
+
+/*lado Derecho */
+.recover-mode .auth-wrapper {
+    width: 50%; 
+    justify-content: center; 
+    align-items: center; 
+
+    /* Degradado de fondo */
+    background: #77A8AF;
+    background: linear-gradient(135deg, #e0eff1 0%, #bddde2 100%); /* Degradado claro y fresco */
+}
+
+.recover-mode .auth-card {
+
+    max-width: 500px;
+   
+    width: 90%; 
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    min-height: 600px;
+}
+
+.recover-mode .form-selector {
+    display: none;
+}
